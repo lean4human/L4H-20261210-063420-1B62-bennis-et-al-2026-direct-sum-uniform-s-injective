@@ -24,6 +24,30 @@
           "value": "这一问题考察一致 $S$-诺特环的直和刻画能否将各直和项从内射模推广到一致 $S$-内射模。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty, singleton and infinite families are allowed. The singleton unit submonoid recovers the ordinary conditions. If zero belongs to S it supplies the trivial multiplier in both predicates.",
+        "correspondence": {
+          "conclusion": "For each set-indexed family meeting the summand premise, its algebraic direct sum is uniformly S-injective over the same ring and submonoid.",
+          "correspondence": "The two Lean predicates reproduce the witness order in the frozen text. The order on ideals, scalar action in the map equation, and DirectSum encode the inclusions and the direct-sum conclusion.",
+          "definitions": "The quotient annihilation in paper lines 60–64 is equivalent to sJ⊆K with K finitely generated. Uniform S-injectivity is expressed by the shared-multiplier extension condition and agrees with the Ext¹ formulation.",
+          "hypotheses": "R is commutative with identity, S is multiplicative and contains 1, and all modules are unital over R. R has a uniform S-Noetherian witness and each summand is uniformly S-injective.",
+          "reviewer": "site-review-pP3yEtD7ijpj0_DPj-nYFLt9EwbY9hmtvh2A776n_Dk",
+          "scope": "This target captures the forward implication of the §1 replacement. Closure for uniformly S-injective summands also applies to ordinary injective summands using the unit witness, so [12] supplies the reverse implication.",
+          "source_statement": "Section 1, printed and PDF page 2, asks for closure of uniformly S-injective modules under direct sums in the context of the uniformly S-Noetherian characterization of [12]."
+        },
+        "dependencies": "The frozen file uses Mathlib for ideal finite generation and algebraic direct sums. The paper credits [12] for the ordinary-injective characterization and points to [7] for related problems.",
+        "domains": "The target is universe-polymorphic in u and places the ring, index type, family and tested modules in a common universe. Each instance treats arbitrary objects within that common set universe.",
+        "evidence": {
+          "audit_sha256": "376f4a62acab1b304727755bc773a068bd828a2c6eb4c4e84c1cbaaacda8a1d2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8089438247d7786292af7a8d4dfb60052f8e20befa55b42cad353a271f663ebe"
+        },
+        "nonvacuity": "Over the integers with the singleton unit submonoid all ideals are finitely generated and there are ordinary injective summands. For general S the two witness orders are explicit and the conclusion quantifies every embedding.",
+        "preparer": "site-publication-16af2439de8e2f47b1255fef73fda097d5dd6a97",
+        "reviewer": "site-review-pP3yEtD7ijpj0_DPj-nYFLt9EwbY9hmtvh2A776n_Dk",
+        "source_sha256": "2cda8d301bd4f7e0deeb7da4f3dc57f08425eba00de6b00158619d615830645e",
+        "target_digest": "5e2f663e090513d6d9637099d689d7e5379692f5dd25e37d038dfdfeae389a68"
+      },
       "source": {
         "authors": [
           "Driss Bennis",
@@ -37,7 +61,7 @@
         "revision": "16af2439de8e2f47b1255fef73fda097d5dd6a97",
         "sha256": "2cda8d301bd4f7e0deeb7da4f3dc57f08425eba00de6b00158619d615830645e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5e2f663e090513d6d9637099d689d7e5379692f5dd25e37d038dfdfeae389a68"
     }
   }
