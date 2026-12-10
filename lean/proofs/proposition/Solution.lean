@@ -71,7 +71,7 @@ private theorem smaller_power_nonzero (n : ℕ) :
     mul_left_cancel₀ (pow_ne_zero _ (by decide : (2 : ℤ) ≠ 0)) hp
   omega
 
-theorem wishpool_disproof : ¬ wishpool_target_prop.{u} := by
+private theorem disproof_all_universes : ¬ wishpool_target_prop.{u} := by
   intro h
   have hsum := h R.{u} powersOfTwo noetherian I.{u} E each_injective
   obtain ⟨s, hs⟩ := hsum (I.{u} → R.{u}) (I.{u} → R.{u}) diagonal diagonal_injective
@@ -104,3 +104,6 @@ theorem wishpool_disproof : ¬ wishpool_target_prop.{u} := by
     rw [← hcast]
     exact hz
   exact smaller_power_nonzero N hzero
+
+-- Use the admitted statement verbatim so its implicit universe is elaborated identically.
+theorem wishpool_disproof : ¬ wishpool_target_prop := disproof_all_universes
