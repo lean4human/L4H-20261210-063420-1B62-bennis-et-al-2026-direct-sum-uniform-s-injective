@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The singleton unit submonoid is included. The paper also explicitly permits a projected multiplicative subset to contain zero on page 11.",
+      "clause": "ring-and-multiplicative-set",
+      "conclusion": "The same S enters the ring hypothesis, every summand predicate and the direct-sum predicate.",
+      "definitions": "CommRing carries commutativity and a multiplicative identity. Submonoid carries one membership and closure under multiplication.",
+      "dependencies": "The binder [CommRing R] supplies the multiplicative structure used by Submonoid R and the commutative ring used by Ideal R.",
+      "hypotheses": "The base ring and submonoid have precisely the structures stated in the first sentence. All later module structures use this same R.",
+      "nonvacuity": "The ring of integers with its singleton unit submonoid supplies a nonzero base ring and a proper submonoid.",
+      "quantifiers": "The proposition first binds each ring R and each multiplicative submonoid S of R.",
+      "scope_and_credit": "The ambient conventions are the first sentence of the introduction by Bennis, Bouziri, Kumar and Singh, paper text lines 33–34.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For J equal to zero the zero ideal is available. For S containing zero, s equal to zero and K equal to zero witness the condition.",
+      "clause": "uniform-s-noetherianity",
+      "conclusion": "For each ideal, multiplication by s lands in K. Equivalently s annihilates the quotient J/K used in the paper.",
+      "definitions": "K ≤ J is subideal inclusion. K.FG is finite generation and the pointwise condition expresses sJ contained in K.",
+      "dependencies": "The submonoid coercion gives a ring element for multiplication. Ideal.FG and the ideal order express the two structural conditions on K.",
+      "hypotheses": "The predicate ranges over all ideals of a single R and chooses s from the registered submonoid S.",
+      "nonvacuity": "With S the singleton unit submonoid the condition says that every ideal is finitely generated, as for the integers.",
+      "quantifiers": "The existential witness s precedes every J. The finitely generated ideal K can depend on J, and the same s tests every element x of J.",
+      "scope_and_credit": "Paper text lines 60–64 discuss uniformity using one multiplier for all ideals. The symbols J and K rename the paper’s I and I′.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an isomorphism j the unit 1 works by transporting f along its inverse. If zero belongs to S, the zero multiplier and zero map satisfy the equation.",
+      "clause": "uniform-s-injective-extension",
+      "conclusion": "The extension g depends on f and obeys g(j(a)) = s • f(a) for every a, yielding exactly the equation in the frozen text.",
+      "definitions": "The linear maps j, f and g have types A→B, A→E and B→E over R. Lean checks the equality of g composed with j and the scalar multiple of f pointwise.",
+      "dependencies": "For an embedding with cokernel C, the cokernel of Hom(B,E)→Hom(A,E) injects into Ext¹_R(C,E). A free presentation of C identifies its restriction cokernel with Ext¹_R(C,E). Uniform S-annihilation in either formulation gives the corresponding condition in the other.",
+      "hypotheses": "The premises impose unital R-module structures on A, B and E and require Function.Injective j for the map under test.",
+      "nonvacuity": "At S equal to the singleton unit submonoid this is the usual extension test. For example, sending 2 to 1 on the ideal 2ℤ gives a map that cannot extend to ℤ with codomain ℤ.",
+      "quantifiers": "For fixed E the predicate quantifies A, B and each injective j before choosing s in S. It then quantifies every f, chooses g and checks every a.",
+      "scope_and_credit": "The paper uses uniformly S-injective in the discussion of [12]. The written target spells out the equivalent extension test, with t in the manuscript corresponding to the local Lean variable s.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero summand admits the zero extension with multiplier 1. The universal component premise also allows empty and infinite index sets.",
+      "clause": "module-assumptions-and-witness-scope",
+      "conclusion": "Every map f for a fixed module and embedding shares one multiplier. The resulting direct sum must supply its own multiplier for each embedding.",
+      "definitions": "AddCommGroup and Module R express the unital module convention. Both the coefficient ring and the submonoid arguments are shared by the family.",
+      "dependencies": "The argument order of BennisUniformDirectSum.IsUniformlySInjective and its internal existential ensure the witness dependencies stated in the frozen assumptions.",
+      "hypotheses": "Each summand must satisfy the extension predicate over the fixed ring and submonoid. The Lean types of A and B in each test also use that ring.",
+      "nonvacuity": "The component requirement is substantive already over the integers at S equal to the singleton unit submonoid, where the module of integers fails the extension test at 2ℤ.",
+      "quantifiers": "The witness is inside the predicate for each E and j and outside the binder on f. Applying the predicate separately to each E i permits a separate witness for each component and embedding.",
+      "scope_and_credit": "The unitary module convention comes from the paper at lines 33–34. The frozen assumptions make the witness dependencies of the extension interpretation explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement includes empty, singleton, finite and infinite index types. The empty direct sum is the zero module and the singleton case is the original summand up to isomorphism.",
+      "clause": "direct-sum-implication",
+      "conclusion": "The conclusion is uniform S-injectivity over the same R and S for DirectSum I E. It is the forward implication of the proposed characterization.",
+      "definitions": "DirectSum I E denotes the algebraic direct sum of the family, whose elements have finite support. The families may vary with i.",
+      "dependencies": "Mathlib.Algebra.DirectSum.Module supplies the direct sum and its R-module structure. The direction uses the two defined predicates and imports no upstream solution.",
+      "hypotheses": "The hypothesis uses one witness for all ideals and demands uniform S-injectivity of every summand over the common R and S.",
+      "nonvacuity": "Over the integers with the singleton unit submonoid, singleton families of ordinary injective modules satisfy the premises. The implication still ranges over arbitrary families.",
+      "quantifiers": "For each R and S satisfying the ring hypothesis, all index types I and families E are quantified. Each summand is assumed uniformly S-injective before forming the conclusion.",
+      "scope_and_credit": "Paper §1, page 2, lines 68–72 poses the strengthened closure question. For the converse, ordinary injectives qualify using 1 and the characterization attributed to [12] applies. Problem 2.9 concerns another algebraic operation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8089438247d7786292af7a8d4dfb60052f8e20befa55b42cad353a271f663ebe",
+  "repository": "lean4human/L4H-20261210-063420-1B62-bennis-et-al-2026-direct-sum-uniform-s-injective",
+  "reviewer_operation": "site-review-pP3yEtD7ijpj0_DPj-nYFLt9EwbY9hmtvh2A776n_Dk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five frozen README excerpts cover the ambient ring and submonoid, uniform finite generation of all ideals, the scaled extension definition, the common module and witness assumptions, and the full direct-sum implication. Section 1 lines 33–34 and 60–72 of the fixed paper locate these conventions and the question. The reverse implication of the proposed characterization follows from [12] because ordinary injectives satisfy the uniform extension test with multiplier 1. The several questions elsewhere in the same paper concern different predicates and carry their own coordinates.",
+  "source_digest": "2cda8d301bd4f7e0deeb7da4f3dc57f08425eba00de6b00158619d615830645e",
+  "target_id": "proposition"
+}

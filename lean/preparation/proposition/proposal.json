@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $R$ be a commutative ring with identity and let $S\\subseteq R$ contain $1$ and be closed under multiplication.",
+      "id": "ring-and-multiplicative-set",
+      "lean_fragment": "∀ (R : Type u) [CommRing R] (S : Submonoid R),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ring $R$ is uniformly $S$-Noetherian if there exists $s\\in S$ such that every ideal $J\\subseteq R$ has a finitely generated subideal $K\\subseteq J$ with $sJ\\subseteq K$.",
+      "id": "uniform-s-noetherianity",
+      "lean_fragment": "∃ s : S, ∀ J : Ideal R, ∃ K : Ideal R,\n    K ≤ J ∧ K.FG ∧ ∀ x ∈ J, (s : R) * x ∈ K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An $R$-module $E$ is uniformly $S$-injective if, for every injective $R$-linear map $j\\colon A\\to B$, there exists $t\\in S$ such that every $R$-linear map $f\\colon A\\to E$ admits an $R$-linear map $g\\colon B\\to E$ with $g\\circ j=t f$.",
+      "id": "uniform-s-injective-extension",
+      "lean_fragment": "∀ (A B : Type u) [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]\n    (j : A →ₗ[R] B), Function.Injective j →\n      ∃ s : S, ∀ f : A →ₗ[R] E,\n        ∃ g : B →ₗ[R] E, ∀ a : A, g (j a) = (s : R) • f a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All modules are unital modules over the same ring $R$ and use the same multiplicative subset $S$. In the extension condition, $t$ is chosen for $E$ and $j$ and works for every $f$. The summands may have different witnesses.",
+      "id": "module-assumptions-and-witness-scope",
+      "lean_fragment": "def BennisUniformDirectSum.IsUniformlySInjective {R : Type u} [CommRing R]\n    (S : Submonoid R) (E : Type u) [AddCommGroup E] [Module R E] : Prop :=\n  ∀ (A B : Type u) [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]\n    (j : A →ₗ[R] B), Function.Injective j →\n      ∃ s : S, ∀ f : A →ₗ[R] E,\n        ∃ g : B →ₗ[R] E, ∀ a : A, g (j a) = (s : R) • f a\n\n/-- The direct-sum implication raised in Section 1 of arXiv:2603.18890v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type u) [CommRing R] (S : Submonoid R),\n    BennisUniformDirectSum.IsUniformlySNoetherian S →\n      ∀ (I : Type u) (E : I → Type u) [∀ i, AddCommGroup (E i)] [∀ i, Module R (E i)],\n        (∀ i, BennisUniformDirectSum.IsUniformlySInjective S (E i)) →\n          BennisUniformDirectSum.IsUniformlySInjective S (DirectSum I E)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose $R$ is uniformly $S$-Noetherian. For every set $I$ and every family $(E_i)_{i\\in I}$ of uniformly $S$-injective $R$-modules, is $\\bigoplus_{i\\in I} E_i$ uniformly $S$-injective?",
+      "id": "direct-sum-implication",
+      "lean_fragment": "BennisUniformDirectSum.IsUniformlySNoetherian S →\n      ∀ (I : Type u) (E : I → Type u) [∀ i, AddCommGroup (E i)] [∀ i, Module R (E i)],\n        (∀ i, BennisUniformDirectSum.IsUniformlySInjective S (E i)) →\n          BennisUniformDirectSum.IsUniformlySInjective S (DirectSum I E)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-16af2439de8e2f47b1255fef73fda097d5dd6a97",
+  "reading": {
+    "en": {
+      "contribution": "The target states the forward implication for every index set and family, with the ring witness uniform across ideals and the extension multiplier uniform across maps for each embedding.",
+      "credit": "Bennis, Bouziri, Kumar and Singh pose the question in Section 1 of arXiv:2603.18890v1. They credit reference [12] for the characterization with ordinary injective summands.",
+      "motivation": "The paper recalls that uniformly S-Noetherian rings can be characterized using direct sums of ordinary injective modules. It asks whether the corresponding closure holds for uniformly S-injective summands over these rings.",
+      "statement": "Let $R$ be a commutative ring with identity and let $S\\subseteq R$ contain $1$ and be closed under multiplication. The ring $R$ is uniformly $S$-Noetherian if there exists $s\\in S$ such that every ideal $J\\subseteq R$ has a finitely generated subideal $K\\subseteq J$ with $sJ\\subseteq K$.\n\nAn $R$-module $E$ is uniformly $S$-injective if, for every injective $R$-linear map $j\\colon A\\to B$, there exists $t\\in S$ such that every $R$-linear map $f\\colon A\\to E$ admits an $R$-linear map $g\\colon B\\to E$ with $g\\circ j=t f$.\n\nSuppose $R$ is uniformly $S$-Noetherian. For every set $I$ and every family $(E_i)_{i\\in I}$ of uniformly $S$-injective $R$-modules, is $\\bigoplus_{i\\in I} E_i$ uniformly $S$-injective?",
+      "title": "Direct sums of uniformly $S$-injective modules over uniformly $S$-Noetherian rings"
+    },
+    "zh": {
+      "contribution": "目标量化任意指标集合和模族。环的见证元对所有理想统一，每个单射的延拓乘子对其定义域出发的所有映射统一。",
+      "credit": "Bennis、Bouziri、Kumar 和 Singh 在 arXiv:2603.18890v1 第 1 节提出这一问题，并将普通内射模直和的刻画归于文献 [12]。",
+      "motivation": "原文回顾了以普通内射模的直和刻画一致 S-诺特环的结果，并问这类环上一致 S-内射模的直和是否仍是一致 S-内射模。",
+      "statement": "设 $R$ 为含幺交换环，$S\\subseteq R$ 含 $1$ 且对乘法封闭。若存在 $s\\in S$，使得对 $R$ 的每个理想 $J$，都有有限生成的子理想 $K\\subseteq J$ 满足 $sJ\\subseteq K$，则称 $R$ 为一致 $S$-诺特环。\n\n若对每个单射的 $R$-线性映射 $j\\colon A\\to B$，都存在 $t\\in S$，使每个 $R$-线性映射 $f\\colon A\\to E$ 都有一个 $R$-线性映射 $g\\colon B\\to E$ 满足 $g\\circ j=t f$，则称 $R$-模 $E$ 为一致 $S$-内射模。\n\n设 $R$ 为一致 $S$-诺特环。对任意集合 $I$ 和任意一族一致 $S$-内射的 $R$-模 $(E_i)_{i\\in I}$，直和 $\\bigoplus_{i\\in I} E_i$ 是否仍为一致 $S$-内射模？",
+      "title": "一致 $S$-诺特环上一致 $S$-内射模的直和"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-063420-1B62-bennis-et-al-2026-direct-sum-uniform-s-injective",
+  "review_scope": {
+    "boundary_cases": "Empty, singleton and infinite families are allowed. The singleton unit submonoid recovers the ordinary conditions. If zero belongs to S it supplies the trivial multiplier in both predicates.",
+    "correspondence": {
+      "conclusion": "For each set-indexed family meeting the summand premise, its algebraic direct sum is uniformly S-injective over the same ring and submonoid.",
+      "correspondence": "The two Lean predicates reproduce the witness order in the frozen text. The order on ideals, scalar action in the map equation, and DirectSum encode the inclusions and the direct-sum conclusion.",
+      "definitions": "The quotient annihilation in paper lines 60–64 is equivalent to sJ⊆K with K finitely generated. Uniform S-injectivity is expressed by the shared-multiplier extension condition and agrees with the Ext¹ formulation.",
+      "hypotheses": "R is commutative with identity, S is multiplicative and contains 1, and all modules are unital over R. R has a uniform S-Noetherian witness and each summand is uniformly S-injective.",
+      "reviewer": "site-review-pP3yEtD7ijpj0_DPj-nYFLt9EwbY9hmtvh2A776n_Dk",
+      "scope": "This target captures the forward implication of the §1 replacement. Closure for uniformly S-injective summands also applies to ordinary injective summands using the unit witness, so [12] supplies the reverse implication.",
+      "source_statement": "Section 1, printed and PDF page 2, asks for closure of uniformly S-injective modules under direct sums in the context of the uniformly S-Noetherian characterization of [12]."
+    },
+    "dependencies": "The frozen file uses Mathlib for ideal finite generation and algebraic direct sums. The paper credits [12] for the ordinary-injective characterization and points to [7] for related problems.",
+    "domains": "The target is universe-polymorphic in u and places the ring, index type, family and tested modules in a common universe. Each instance treats arbitrary objects within that common set universe.",
+    "nonvacuity": "Over the integers with the singleton unit submonoid all ideals are finitely generated and there are ordinary injective summands. For general S the two witness orders are explicit and the conclusion quantifies every embedding.",
+    "preparer": "site-publication-16af2439de8e2f47b1255fef73fda097d5dd6a97",
+    "reviewer": "site-review-pP3yEtD7ijpj0_DPj-nYFLt9EwbY9hmtvh2A776n_Dk",
+    "source_sha256": "2cda8d301bd4f7e0deeb7da4f3dc57f08425eba00de6b00158619d615830645e",
+    "target_digest": "5e2f663e090513d6d9637099d689d7e5379692f5dd25e37d038dfdfeae389a68"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Driss Bennis",
+      "Ayoub Bouziri",
+      "Shiv Datt Kumar",
+      "Tushar Singh"
+    ],
+    "locator": "§1, p. 2 (printed and PDF), in the paragraph discussing [12]. The question is in the sentence beginning “However, a more suitable assertion seems to be”, immediately before “This remains an open question”.",
+    "path": "README.md",
+    "prior_credit": "Bennis, Bouziri, Kumar, and Singh pose the question in §1. They cite Mingzhao, Kim, Qi, Wang, and Zhao for the characterization of uniformly $S$-Noetherian rings using direct sums of ordinary injective modules.",
+    "revision": "16af2439de8e2f47b1255fef73fda097d5dd6a97",
+    "sha256": "2cda8d301bd4f7e0deeb7da4f3dc57f08425eba00de6b00158619d615830645e"
+  },
+  "source_digest": "2cda8d301bd4f7e0deeb7da4f3dc57f08425eba00de6b00158619d615830645e",
+  "sources": {
+    "README.md": {
+      "sha256": "2cda8d301bd4f7e0deeb7da4f3dc57f08425eba00de6b00158619d615830645e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.DirectSum.Module\nimport Mathlib.RingTheory.Finiteness.Defs\n\nuniverse u\n\n/-- One element of S witnesses finite generation up to multiplication for every ideal. -/\ndef BennisUniformDirectSum.IsUniformlySNoetherian {R : Type u} [CommRing R]\n    (S : Submonoid R) : Prop :=\n  ∃ s : S, ∀ J : Ideal R, ∃ K : Ideal R,\n    K ≤ J ∧ K.FG ∧ ∀ x ∈ J, (s : R) * x ∈ K\n\n/-- For each embedding, one element of S works for every map out of its domain. -/\ndef BennisUniformDirectSum.IsUniformlySInjective {R : Type u} [CommRing R]\n    (S : Submonoid R) (E : Type u) [AddCommGroup E] [Module R E] : Prop :=\n  ∀ (A B : Type u) [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]\n    (j : A →ₗ[R] B), Function.Injective j →\n      ∃ s : S, ∀ f : A →ₗ[R] E,\n        ∃ g : B →ₗ[R] E, ∀ a : A, g (j a) = (s : R) • f a\n\n/-- The direct-sum implication raised in Section 1 of arXiv:2603.18890v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type u) [CommRing R] (S : Submonoid R),\n    BennisUniformDirectSum.IsUniformlySNoetherian S →\n      ∀ (I : Type u) (E : I → Type u) [∀ i, AddCommGroup (E i)] [∀ i, Module R (E i)],\n        (∀ i, BennisUniformDirectSum.IsUniformlySInjective S (E i)) →\n          BennisUniformDirectSum.IsUniformlySInjective S (DirectSum I E)\n",
+    "state": "preparing",
+    "target_digest": "5e2f663e090513d6d9637099d689d7e5379692f5dd25e37d038dfdfeae389a68"
+  },
+  "target_id": "proposition"
+}
