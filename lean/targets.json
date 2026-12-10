@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-063420-1B62-bennis-et-al-2026-direct-sum-uniform-s-injective",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $R$ be a commutative ring with identity and let $S\\subseteq R$ contain $1$ and be closed under multiplication. The ring $R$ is uniformly $S$-Noetherian if there exists $s\\in S$ such that every ideal $J\\subseteq R$ has a finitely generated subideal $K\\subseteq J$ with $sJ\\subseteq K$.\n\nAn $R$-module $E$ is uniformly $S$-injective if, for every injective $R$-linear map $j\\colon A\\to B$, there exists $t\\in S$ such that every $R$-linear map $f\\colon A\\to E$ admits an $R$-linear map $g\\colon B\\to E$ with $g\\circ j=t f$.\n\nSuppose $R$ is uniformly $S$-Noetherian. For every set $I$ and every family $(E_i)_{i\\in I}$ of uniformly $S$-injective $R$-modules, is $\\bigoplus_{i\\in I} E_i$ uniformly $S$-injective?",
+          "title": "Direct sums of uniformly $S$-injective modules over uniformly $S$-Noetherian rings",
+          "value": "The question asks whether the direct-sum characterization of uniformly $S$-Noetherian rings also works with uniformly $S$-injective summands."
+        },
+        "zh": {
+          "statement": "设 $R$ 为含幺交换环，$S\\subseteq R$ 含 $1$ 且对乘法封闭。若存在 $s\\in S$，使得对 $R$ 的每个理想 $J$，都有有限生成的子理想 $K\\subseteq J$ 满足 $sJ\\subseteq K$，则称 $R$ 为一致 $S$-诺特环。\n\n若对每个单射的 $R$-线性映射 $j\\colon A\\to B$，都存在 $t\\in S$，使每个 $R$-线性映射 $f\\colon A\\to E$ 都有一个 $R$-线性映射 $g\\colon B\\to E$ 满足 $g\\circ j=t f$，则称 $R$-模 $E$ 为一致 $S$-内射模。\n\n设 $R$ 为一致 $S$-诺特环。对任意集合 $I$ 和任意一族一致 $S$-内射的 $R$-模 $(E_i)_{i\\in I}$，直和 $\\bigoplus_{i\\in I} E_i$ 是否仍为一致 $S$-内射模？",
+          "title": "一致 $S$-诺特环上一致 $S$-内射模的直和",
+          "value": "这一问题考察一致 $S$-诺特环的直和刻画能否将各直和项从内射模推广到一致 $S$-内射模。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Driss Bennis",
+          "Ayoub Bouziri",
+          "Shiv Datt Kumar",
+          "Tushar Singh"
+        ],
+        "locator": "§1, p. 2 (printed and PDF), in the paragraph discussing [12]. The question is in the sentence beginning “However, a more suitable assertion seems to be”, immediately before “This remains an open question”.",
+        "path": "README.md",
+        "prior_credit": "Bennis, Bouziri, Kumar, and Singh pose the question in §1. They cite Mingzhao, Kim, Qi, Wang, and Zhao for the characterization of uniformly $S$-Noetherian rings using direct sums of ordinary injective modules.",
+        "revision": "16af2439de8e2f47b1255fef73fda097d5dd6a97",
+        "sha256": "2cda8d301bd4f7e0deeb7da4f3dc57f08425eba00de6b00158619d615830645e"
+      },
+      "state": "preparing",
+      "target_digest": "5e2f663e090513d6d9637099d689d7e5379692f5dd25e37d038dfdfeae389a68"
+    }
+  }
 }
